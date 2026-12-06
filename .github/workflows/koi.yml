@@ -17,14 +17,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Generate Koi
         uses: yalongwastaken/git-koi@v1
         with:
-          body: white # Options: white, black, asagi, tea, gold, platinum
+          body: white
 
       - name: Commit and push if changed
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "Update profile koi GIF"
-          file_pattern: "koi/koi.gif"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add koi/koi.gif
+          if ! git diff --cached --quiet; then
+            git commit -m "Update profile koi GIF"
+            git pull --rebase origin main
+            git push origin main
+          fi
