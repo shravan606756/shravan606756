@@ -1,0 +1,30 @@
+name: Bonsai
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Bonsai
+        uses: yalongwastaken/git-bonsai@v1
+        with:
+          style: comet # Matches the dark/cosmic theme
+          petal-color: pink
+
+      - name: Commit and push if changed
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: tend the bonsai 🌳"
+          file_pattern: "output/bonsai.gif"
