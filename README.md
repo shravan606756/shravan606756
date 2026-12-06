@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="koi/koi.gif" width="250" alt="GitHub Koi" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="output/bonsai.gif" width="250" alt="GitHub Bonsai" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="koi/koi.gif" width="250" alt="GitHub Koi" />
 </p>
 
 <p align="center">
