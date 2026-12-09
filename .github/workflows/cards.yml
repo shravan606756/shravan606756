@@ -17,21 +17,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-
-      - name: Generate SVG cards
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_USERNAME: shravan606756
-          GH_DISPLAY_NAME: Shravan
-        run: python scripts/generate_cards.py
-
-      - name: Commit and push cards
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "update profile stats cards"
-          file_pattern: "cards/*.svg"
+          python-version: '3.
