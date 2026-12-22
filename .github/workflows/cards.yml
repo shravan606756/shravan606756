@@ -23,4 +23,22 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.
+          python-version: '3.12'
+
+      - name: Generate SVG cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: shravan606756
+          GH_DISPLAY_NAME: Shravan
+        run: python scripts/generate_cards.py
+
+      - name: Commit and push cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cards/*.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "update profile stats cards"
+            git pull --rebase origin main
+            git push origin main
+          fi
